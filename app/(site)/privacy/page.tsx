@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       <section className="reading flex flex-col">
         <h2 className="label mb-3">When you visit the site</h2>
         <p>
-          Like most websites, we use simple analytics (Google Analytics and PostHog) to see how many people visit, which days they read, and whether the recordings play. This helps us know what&rsquo;s working. It doesn&rsquo;t tell us who you are, and we never use it for advertising.
+          Like most websites, we use simple analytics (Google Analytics, Vercel Web Analytics and PostHog) to see how many people visit, which days they read, and whether the recordings play. This helps us know what&rsquo;s working. It doesn&rsquo;t tell us who you are, and we never use it for advertising.
         </p>
         <p>
           If your browser sends a &ldquo;Do Not Track&rdquo; signal, we respect it.

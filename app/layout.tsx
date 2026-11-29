@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { EB_Garamond } from 'next/font/google'
 import Script from 'next/script'
 import { site } from '@/lib/site'
+import { VercelAnalytics } from '@/components/VercelAnalytics'
 import './globals.css'
 
 const garamond = EB_Garamond({
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Script id="ga4" strategy="afterInteractive">
           {`(function(){var d=navigator.doNotTrack=='1'||window.doNotTrack=='1';if(d||location.pathname.indexOf('/studio')===0)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${GA_ID}');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s)})();`}
         </Script>
+        <VercelAnalytics />
       </body>
     </html>
   )
