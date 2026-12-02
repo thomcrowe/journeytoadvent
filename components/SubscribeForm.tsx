@@ -23,7 +23,7 @@ export function SubscribeForm({ tone = 'dark', source }: { tone?: 'dark' | 'ligh
       })
       const data = (await res.json().catch(() => ({}))) as { message?: string; error?: string }
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
-      setState({ kind: 'done', message: data.message || 'Almost there. Check your inbox for a confirmation link.' })
+      setState({ kind: 'done', message: data.message || 'Almost there. Check your inbox for a link to confirm your subscription.' })
     } catch (err) {
       setState({ kind: 'error', message: err instanceof Error ? err.message : 'Something went wrong.' })
     }
