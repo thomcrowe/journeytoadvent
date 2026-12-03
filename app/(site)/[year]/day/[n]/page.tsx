@@ -59,7 +59,7 @@ export default async function DayPage({ params }: PageProps<'/[year]/day/[n]'>) 
     '@type': 'Article',
     headline: `Day ${day}: ${entry.hymn.title}`,
     datePublished: chicagoMidnight(entry.date).toISOString(),
-    author: { '@type': 'Person', name: site.author },
+    author: { '@type': 'Person', name: entry.guestWriter?.name || site.author },
     publisher: { '@type': 'Organization', name: site.name, url: site.url },
     mainEntityOfPage: absoluteUrl(dayPath(year, day)),
     image: absoluteUrl(`${dayPath(year, day)}/opengraph-image`),

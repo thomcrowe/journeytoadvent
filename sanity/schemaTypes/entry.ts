@@ -94,6 +94,19 @@ export const entry = defineType({
 
     defineField({ name: 'scriptureRef', title: 'Scripture reference', type: 'string', group: 'words', description: 'e.g. "Mark 13:24–37". Shown above the passage.' }),
     defineField({ name: 'scriptureText', title: 'Scripture text (NRSV)', type: 'text', rows: 8, group: 'words', description: 'The passage itself in the NRSV, shown on the page under the reference with the NRSV copyright notice. Leave a blank line between paragraphs.' }),
+    defineField({
+      name: 'guestWriter',
+      title: 'Guest writer',
+      type: 'object',
+      group: 'words',
+      description: "Only for a day someone else wrote. Leave empty and the reflection is Fr. Thom's.",
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({ name: 'name', type: 'string', description: 'As it should appear, e.g. "The Rev. Jane Smith"' }),
+        defineField({ name: 'bio', title: 'About them', type: 'string', description: 'One short line, e.g. "Rector of St. Mark\'s, Tulsa"' }),
+        defineField({ name: 'photo', type: 'image', options: { hotspot: true }, description: 'Optional. Shown small and round.' }),
+      ],
+    }),
     defineField({ name: 'reflection', type: 'blockContent', group: 'words', validation: (r) => r.custom((v, ctx) => ((ctx.document as { status?: string })?.status === 'ready' && !(v as unknown[])?.length ? 'Required before marking ready' : true)) }),
     defineField({
       name: 'traditionQuote',
@@ -113,10 +126,10 @@ export const entry = defineType({
   ],
   orderings: [{ title: 'Date', name: 'dateAsc', by: [{ field: 'date', direction: 'asc' }] }],
   preview: {
-    select: { day: 'dayNumber', date: 'date', hymn: 'hymn.title', status: 'status' },
-    prepare: ({ day, date, hymn, status }) => ({
+    select: { day: 'dayNumber', date: 'date', hymn: 'hymn.title', status: 'status', guest: 'guestWriter.name' },
+    prepare: ({ day, date, hymn, status, guest }) => ({
       title: `Day ${day ?? '?'} · ${hymn ?? 'No hymn'}`,
-      subtitle: `${date ?? 'No date'}${status === 'ready' ? ' · ready' : ' · draft'}`,
+      subtitle: `${date ?? 'No date'}${status === 'ready' ? ' · ready' : ' · draft'}${guest ? ` · guest: ${guest}` : ''}`,
     }),
   },
 })
