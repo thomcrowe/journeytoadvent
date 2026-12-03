@@ -16,6 +16,7 @@ const entryFull = /* groq */ `{
   featuredStanzas,
   "secondaryHymn": secondaryHymn->${hymnRef},
   secondaryStanzas, antiphon, scriptureRef, scriptureText, reflection, traditionQuote, question,
+  "guestWriter": guestWriter{name, bio, "photoUrl": photo.asset->url},
   collectOverride, recordingOverride, "shareImageUrl": shareImage.asset->url, status,
   "week": week->{_id, number, title, summary, collect, candleColor}
 }`

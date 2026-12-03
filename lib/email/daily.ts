@@ -44,6 +44,7 @@ export async function buildDailyEmail(entry: Entry) {
     scriptureUrl: entry.scriptureRef ? url : undefined,
     scriptureText: entry.scriptureText,
     reflection: blocksToParagraphs(entry.reflection),
+    guestWriter: entry.guestWriter?.name ? { name: entry.guestWriter.name, bio: entry.guestWriter.bio } : undefined,
     quote: entry.traditionQuote,
     question: entry.question,
     collect: (entry.collectOverride?.text || entry.week?.collect?.text)?.replace(/\s*Amen\.?\s*$/i, ''),
