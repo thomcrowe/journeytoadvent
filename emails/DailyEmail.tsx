@@ -16,6 +16,7 @@ export interface DailyEmailProps {
   scriptureUrl?: string
   scriptureText?: string
   reflection: string[] // paragraphs (inline *italics* allowed)
+  guestWriter?: { name?: string; bio?: string }
   quote?: { text?: string; author?: string; source?: string }
   question?: string
   collect?: string
@@ -78,6 +79,12 @@ export default function DailyEmail(p: DailyEmailProps) {
       {p.reflection.length > 0 && (
         <>
           <Text style={{ ...s.label, marginTop: '8px' }}>Reflect</Text>
+          {p.guestWriter?.name && (
+            <Text style={s.muted}>
+              <em>Today&rsquo;s reflection is by</em> <span style={{ color: c.ink }}>{p.guestWriter.name}</span>
+              {p.guestWriter.bio ? <><br />{p.guestWriter.bio}</> : null}
+            </Text>
+          )}
           {p.reflection.map((para, i) => (
             <Text key={i} style={s.text}>
               {i === 0 ? (

@@ -124,6 +124,18 @@ export function DayEntry({
         <h2 id="reflect-heading" className="label font-medium">
           Reflect
         </h2>
+        {entry.guestWriter?.name && (
+          <div className="flex items-center gap-3.5">
+            {entry.guestWriter.photoUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`${entry.guestWriter.photoUrl}?w=112&h=112&fit=crop`} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
+            )}
+            <p className="text-[17px] leading-snug text-ink-muted">
+              <span className="italic">Today&rsquo;s reflection is by</span> <span className="text-ink">{entry.guestWriter.name}</span>
+              {entry.guestWriter.bio && <span className="block text-[15px]">{entry.guestWriter.bio}</span>}
+            </p>
+          </div>
+        )}
         {entry.reflection?.length ? (
           <RichText value={entry.reflection} className="reading drop-cap" />
         ) : (

@@ -69,6 +69,8 @@ export interface Entry {
   scriptureRef?: string
   scriptureText?: string
   reflection?: Blocks
+  /** Set only when someone other than Fr. Thom wrote the reflection. */
+  guestWriter?: { name?: string; bio?: string; photoUrl?: string } | null
   traditionQuote?: { text?: string; author?: string; source?: string }
   question?: string
   collectOverride?: Collect
