@@ -70,7 +70,7 @@ export interface Entry {
   scriptureText?: string
   reflection?: Blocks
   /** Set only when someone other than Fr. Thom wrote the reflection. */
-  guestWriter?: { name?: string; bio?: string; photoUrl?: string } | null
+  guestWriter?: { name?: string; bio?: string; photoUrl?: string; url?: string; linkText?: string } | null
   traditionQuote?: { text?: string; author?: string; source?: string }
   question?: string
   collectOverride?: Collect

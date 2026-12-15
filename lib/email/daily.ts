@@ -8,6 +8,7 @@ import { formatLong } from '@/lib/date'
 import { totalDays } from '@/lib/season'
 import { absoluteUrl, dayPath, site } from '@/lib/site'
 import type { Blocks, Entry } from '@/lib/types'
+import { LITERAL_STAR } from '@/emails/DailyEmail'
 
 function blocksToParagraphs(blocks?: Blocks): string[] {
   if (!blocks) return []
@@ -15,7 +16,11 @@ function blocksToParagraphs(blocks?: Blocks): string[] {
     .filter((b) => b._type === 'block')
     .map((b) =>
       ((b as { children?: { text?: string; marks?: string[] }[] }).children ?? [])
-        .map((c) => (c.marks?.includes('em') ? `*${c.text ?? ''}*` : c.text ?? ''))
+        .map((c) => {
+          // A literal "*" in the text (e.g. chant pointing) must not be read as an italics marker.
+          const t = (c.text ?? '').replaceAll('*', LITERAL_STAR)
+          return c.marks?.includes('em') ? `*${t}*` : t
+        })
         .join(''),
     )
     .filter(Boolean)
@@ -44,7 +49,7 @@ export async function buildDailyEmail(entry: Entry) {
     scriptureUrl: entry.scriptureRef ? url : undefined,
     scriptureText: entry.scriptureText,
     reflection: blocksToParagraphs(entry.reflection),
-    guestWriter: entry.guestWriter?.name ? { name: entry.guestWriter.name, bio: entry.guestWriter.bio } : undefined,
+    guestWriter: entry.guestWriter?.name ? { name: entry.guestWriter.name, bio: entry.guestWriter.bio, url: entry.guestWriter.url, linkText: entry.guestWriter.linkText } : undefined,
     quote: entry.traditionQuote,
     question: entry.question,
     collect: (entry.collectOverride?.text || entry.week?.collect?.text)?.replace(/\s*Amen\.?\s*$/i, ''),

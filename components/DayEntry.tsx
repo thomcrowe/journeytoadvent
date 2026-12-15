@@ -132,7 +132,7 @@ export function DayEntry({
             )}
             <p className="text-[17px] leading-snug text-ink-muted">
               <span className="italic">Today&rsquo;s reflection is by</span> <span className="text-ink">{entry.guestWriter.name}</span>
-              {entry.guestWriter.bio && <span className="block text-[15px]">{entry.guestWriter.bio}</span>}
+              {(entry.guestWriter.bio || entry.guestWriter.url) && <span className="block text-[15px]"><GuestBio {...entry.guestWriter} /></span>}
             </p>
           </div>
         )}
@@ -228,5 +228,31 @@ export function DayEntry({
         )}
       </nav>
     </article>
+  )
+}
+
+/** The guest's bio with linkText turned into a link to their site, or the link added after it when linkText isn't in the bio. */
+function GuestBio({ bio, url, linkText }: { bio?: string; url?: string; linkText?: string }) {
+  if (!url) return <>{bio}</>
+  const label = linkText || url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  const link = (
+    <a href={url} rel="noopener" className="text-rubric underline decoration-1 underline-offset-2">
+      {label}
+    </a>
+  )
+  const at = bio ? bio.indexOf(label) : -1
+  if (bio && at >= 0)
+    return (
+      <>
+        {bio.slice(0, at)}
+        {link}
+        {bio.slice(at + label.length)}
+      </>
+    )
+  return (
+    <>
+      {bio ? `${bio} ` : ''}
+      {link}
+    </>
   )
 }
