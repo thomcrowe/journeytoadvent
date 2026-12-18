@@ -105,6 +105,8 @@ export const entry = defineType({
         defineField({ name: 'name', type: 'string', description: 'As it should appear, e.g. "The Rev. Jane Smith"' }),
         defineField({ name: 'bio', title: 'About them', type: 'string', description: 'One short line, e.g. "Rector of St. Mark\'s, Tulsa"' }),
         defineField({ name: 'photo', type: 'image', options: { hotspot: true }, description: 'Optional. Shown small and round.' }),
+        defineField({ name: 'url', title: 'Link', type: 'url', description: 'Optional. Their website, e.g. "https://totallyradchristmas.com"', validation: (r) => r.uri({ scheme: ['http', 'https'] }) }),
+        defineField({ name: 'linkText', title: 'Link text', type: 'string', description: 'Words in the bio to turn into the link, e.g. "Totally Rad Christmas". If they are not in the bio, the link is shown after it.' }),
       ],
     }),
     defineField({ name: 'reflection', type: 'blockContent', group: 'words', validation: (r) => r.custom((v, ctx) => ((ctx.document as { status?: string })?.status === 'ready' && !(v as unknown[])?.length ? 'Required before marking ready' : true)) }),

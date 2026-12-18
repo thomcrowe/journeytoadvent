@@ -16,17 +16,35 @@ export interface DailyEmailProps {
   scriptureUrl?: string
   scriptureText?: string
   reflection: string[] // paragraphs (inline *italics* allowed)
-  guestWriter?: { name?: string; bio?: string }
+  guestWriter?: { name?: string; bio?: string; url?: string; linkText?: string }
   quote?: { text?: string; author?: string; source?: string }
   question?: string
   collect?: string
   hasRecording?: boolean
 }
 
+/** Stands in for a literal "*" in reflection text so it isn't read as an italics marker. */
+export const LITERAL_STAR = '\uE000'
+
 function inline(text: string) {
+  const restore = (t: string) => t.replaceAll(LITERAL_STAR, '*')
   return text.split(/(\*[^*]+\*)/g).map((part, i) =>
-    /^\*[^*]+\*$/.test(part) ? <em key={i}>{part.slice(1, -1)}</em> : <span key={i}>{part}</span>,
+    /^\*[^*]+\*$/.test(part) ? <em key={i}>{restore(part.slice(1, -1))}</em> : <span key={i}>{restore(part)}</span>,
   )
+}
+
+/** The bio with linkText turned into a link to url, or the link added after it when linkText isn't in the bio. */
+function guestBio(g: NonNullable<DailyEmailProps['guestWriter']>) {
+  const link = (text: string) => (
+    <Link href={g.url} style={{ color: c.rubric }}>
+      {text}
+    </Link>
+  )
+  if (!g.url) return g.bio ?? null
+  const label = g.linkText || g.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  const at = g.bio ? g.bio.indexOf(label) : -1
+  if (g.bio && at >= 0) return <>{g.bio.slice(0, at)}{link(label)}{g.bio.slice(at + label.length)}</>
+  return <>{g.bio ? `${g.bio} ` : ''}{link(label)}</>
 }
 
 export default function DailyEmail(p: DailyEmailProps) {
@@ -82,7 +100,7 @@ export default function DailyEmail(p: DailyEmailProps) {
           {p.guestWriter?.name && (
             <Text style={s.muted}>
               <em>Today&rsquo;s reflection is by</em> <span style={{ color: c.ink }}>{p.guestWriter.name}</span>
-              {p.guestWriter.bio ? <><br />{p.guestWriter.bio}</> : null}
+              {p.guestWriter.bio || p.guestWriter.url ? <><br />{guestBio(p.guestWriter)}</> : null}
             </Text>
           )}
           {p.reflection.map((para, i) => (
