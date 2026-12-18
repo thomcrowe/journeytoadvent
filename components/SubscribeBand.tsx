@@ -8,7 +8,7 @@ export function SubscribeBand() {
           Get a new hymn and reflection from Fr.&nbsp;Thom every morning
         </h2>
         <p className="text-[19px] leading-normal text-sarum-soft">
-          This free email series starting on the First Sunday of Advent and going through Christmas Eve and you can unsubscribe at any time.
+          It&rsquo;s free, from the First Sunday of Advent through Christmas Eve, and you can unsubscribe at any time.
         </p>
         <SubscribeForm source="band" />
       </div>

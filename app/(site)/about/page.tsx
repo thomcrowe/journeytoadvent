@@ -19,14 +19,14 @@ export default async function AboutPage() {
           About this journey with the hymns of Advent and Christmas
         </h1>
         <p className="reading">
-          Welcome! I pray these Advent reflections will help you stay focused on the reason for the season of Advent, prepare your hearts for the celebration of Christmas, and help you strengthen your relationship with Christ.
+          Welcome! I pray these Advent reflections will help you keep your focus on Christ this Advent, prepare your hearts for the celebration of Christmas, and help you strengthen your relationship with Christ.
         </p>
       </header>
 
       <section className="reading flex flex-col">
         <h2 className="label mb-3">What to expect</h2>
         <p>
-          Every day through Advent, there will be a new hymn and reflection posted here and arriving in your inbox. Some of the hymns will be old favorites and, if you&rsquo;re like me, some may be new. Each hymn pairs with a reading from the Bible, a reflection from me, a little from the tradition of the Church, and a reflection question for you for the day.
+          Every day through Advent, there will be a new hymn and reflection posted here and arriving in your inbox. Some of the hymns will be old favorites and, if you&rsquo;re like me, some may be new. Each hymn pairs with a reading from the Bible, a reflection from me, a little from the tradition of the Church, and a question to carry with you through the day.
         </p>
         <p>
           I made these to take about 10 minutes and include a recording of the hymn for you to listen to. I&rsquo;m also making a playlist on Apple Music and Spotify.
