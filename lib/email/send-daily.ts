@@ -50,6 +50,11 @@ export async function sendDailyEmail({ dryRun = false }: { dryRun?: boolean } = 
     return { ok: !error, status: error ? 'dry-run-failed' : 'dry-run-sent', date, detail: error ?? data }
   }
 
+  // Hold a day's send while it is being edited: EMAIL_PAUSE_DATES=2026-12-21 (comma-separated).
+  // A listed date holds only that day. To send it later, remove the date, redeploy, and run the email cron again.
+  const paused = (process.env.EMAIL_PAUSE_DATES ?? '').split(',').map((d) => d.trim())
+  if (paused.includes(date)) return { ok: true, status: 'paused (EMAIL_PAUSE_DATES)', date }
+
   if (!segmentId) return { ok: false, status: 'RESEND_SEGMENT_ID-not-set', date }
   if (!writeClient) return { ok: false, status: 'SANITY_API_WRITE_TOKEN-not-set (needed to prevent double sends)', date }
 
