@@ -1,14 +1,29 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { DayEntry } from '@/components/DayEntry'
 import { Landing } from '@/components/Landing'
-import { SeasonCalendar } from '@/components/SeasonCalendar'
-import { getCurrentSeason, getEntry, getEntrySummaries, getSeason, getToday, isDraftMode } from '@/lib/content'
-import { daysBetween } from '@/lib/date'
+import { SeasonHome } from '@/components/SeasonHome'
+import { getAllEntries, getCurrentSeason, getEntry, getSeason, getToday } from '@/lib/content'
+import { chicagoMidnight, daysBetween } from '@/lib/date'
 import { fallback } from '@/lib/fallback-data'
-import { loadDay, seasonPhase, totalDays } from '@/lib/season'
+import { loadDay, seasonPhase } from '@/lib/season'
+import { absoluteUrl, archiveDescription, dayPath, site } from '@/lib/site'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [current, today] = await Promise.all([getCurrentSeason(), getToday()])
+  const after = current && seasonPhase(current, today) === 'after'
+  const title = after ? `${site.name}: A Daily Advent Devotional with Hymns` : undefined
+  const description = after ? archiveDescription : site.description
+  return {
+    ...(title ? { title: { absolute: title } } : {}),
+    description,
+    alternates: { canonical: '/' },
+    openGraph: { type: 'website', url: '/', title: title ?? `${site.name} · A hymn a day for Advent`, description },
+  }
+}
 
 export default async function Home() {
-  const [current, today, draft] = await Promise.all([getCurrentSeason(), getToday(), isDraftMode()])
+  const [current, today] = await Promise.all([getCurrentSeason(), getToday()])
   if (!current) {
     // No season published in the CMS yet. Before launch, still show the
     // countdown using the season dates from the built-in lineup.
@@ -32,20 +47,39 @@ export default async function Home() {
   }
 
   if (phase === 'after') {
-    const entries = await getEntrySummaries(season.year)
+    const entries = await getAllEntries(season.year)
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, description: archiveDescription, inLanguage: 'en-US' },
+        {
+          '@type': 'CreativeWorkSeries',
+          '@id': `${site.url}/#series`,
+          name: `${site.name} ${season.year}`,
+          description: archiveDescription,
+          url: site.url,
+          author: { '@type': 'Person', name: site.author },
+          publisher: { '@type': 'Organization', name: site.name, url: site.url },
+          startDate: season.startDate,
+          endDate: season.endDate,
+          genre: 'Advent devotional',
+          inLanguage: 'en-US',
+          isAccessibleForFree: true,
+          hasPart: entries.map((e) => ({
+            '@type': 'Article',
+            headline: `Day ${e.dayNumber}: ${e.hymn.title}`,
+            url: absoluteUrl(dayPath(e.year, e.dayNumber)),
+            datePublished: chicagoMidnight(e.date).toISOString(),
+          })),
+          datePublished: chicagoMidnight(season.startDate).toISOString(),
+        },
+      ],
+    }
     return (
-      <div className="wide flex flex-col gap-10 pb-8 pt-10 sm:pt-14">
-        <header className="flex max-w-[680px] flex-col gap-4">
-          <p className="label label-rubric">Advent {season.year} · The journey is complete</p>
-          <h1 className="text-[44px] font-medium italic leading-[1.05] sm:text-[60px]">
-            <span className="text-rubric">A</span> blessed Christmas
-          </h1>
-          <p className="reading">
-            The Word became flesh and dwelt among us. Thank you for walking these {totalDays(season)} days. Every hymn and reflection is still here: return to any day below, or browse <Link href="/hymns">the hymns</Link>.
-          </p>
-        </header>
-        <SeasonCalendar entries={entries} weeks={season.weeks} today={today} draft={draft} />
-      </div>
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+        <SeasonHome season={season} entries={entries} weeks={season.weeks} today={today} />
+      </>
     )
   }
 

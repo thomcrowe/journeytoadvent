@@ -2,6 +2,7 @@
 // assistants and search tools. Lists only days that have already been released.
 import { getAllEntries, getCurrentSeason, getHymnsWithEntries, getToday } from '@/lib/content'
 import { formatLong, isReleased } from '@/lib/date'
+import { seasonPhase } from '@/lib/season'
 import { absoluteUrl, dayPath, site } from '@/lib/site'
 
 export async function GET() {
@@ -22,7 +23,9 @@ export async function GET() {
     '',
     '## Main pages',
     '',
-    `- [Today](${absoluteUrl('/')}): the current day's devotional, or a countdown before the season begins`,
+    season && seasonPhase(season, today) === 'after'
+      ? `- [Home](${absoluteUrl('/')}): an introduction to the devotional, with every day and hymn of the ${season.year} season`
+      : `- [Today](${absoluteUrl('/')}): the current day's devotional, or a countdown before the season begins`,
     ...(season ? [`- [All ${season.year} days](${absoluteUrl(`/${season.year}`)}): the season calendar`] : []),
     `- [Hymns](${absoluteUrl('/hymns')}): every hymn in the series`,
     `- [About](${absoluteUrl('/about')}): who writes it and why`,
@@ -30,7 +33,7 @@ export async function GET() {
     `- [RSS feed](${absoluteUrl('/feed.xml')})`,
   ]
   if (entries.length) {
-    lines.push('', '## Days released so far', '')
+    lines.push('', season && seasonPhase(season, today) === 'after' ? '## All days' : '## Days released so far', '')
     for (const e of entries) {
       lines.push(`- [Day ${e.dayNumber}: ${e.hymn.title}](${absoluteUrl(dayPath(e.year, e.dayNumber))}): ${formatLong(e.date)}${e.scriptureRef ? `; reading: ${e.scriptureRef}` : ''}`)
     }
