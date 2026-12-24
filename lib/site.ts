@@ -15,6 +15,14 @@ export const homeIntro = [
   'It takes about ten minutes. Feel free to sing if you like, I know I will.',
 ]
 
+/** Home page, after the season ends: shown under the welcome text. */
+export const archiveIntro = (days: number) =>
+  `All ${days} days are here to read whenever you like, in Advent or any time of year. Start at the beginning, or find a hymn you love below.`
+
+/** Search and social description for the home page once the season is over. */
+export const archiveDescription =
+  'A free 26-day Advent devotional by the Rev. Thom Crowe. Each day pairs a classic Advent or Christmas hymn with a Scripture reading, a short reflection, a word from the Christian tradition, and the collect for the week.'
+
 export function absoluteUrl(path: string) {
   return `${site.url}${path.startsWith('/') ? path : `/${path}`}`
 }

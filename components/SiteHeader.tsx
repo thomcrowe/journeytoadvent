@@ -1,9 +1,9 @@
 import { Wordmark } from './Wordmark'
 import { NavLinks } from './NavLinks'
 
-export function SiteHeader({ year, totalDays, subscribeHref = "#subscribe" }: { year?: number; totalDays?: number; subscribeHref?: string }) {
+export function SiteHeader({ year, totalDays, subscribeHref = "#subscribe", homeLabel = 'Today' }: { year?: number; totalDays?: number; subscribeHref?: string; homeLabel?: string }) {
   const links = [
-    { href: '/', label: 'Today' },
+    { href: '/', label: homeLabel },
     ...(year ? [{ href: `/${year}`, label: `All ${totalDays ?? 26} days` }] : []),
     { href: '/hymns', label: 'Hymns' },
     { href: '/about', label: 'About' },
